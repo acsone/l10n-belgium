@@ -2,16 +2,6 @@
 <!-- Copyright 2026 ACSONE SA/NV
      License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
 <odoo>
-    <!-- <record model="ir.ui.view" id="product_product_form_view">
-        <field name="model">product.product</field>
-        <field name="inherit_id" ref="product.product_variant_easy_edit_view" />
-        <field name="arch" type="xml">
-            <field name="barcode" position="after">
-                <field name="cnk_code" />
-            </field>
-        </field>
-    </record> -->
-
     <record model="ir.ui.view" id="product_product_tree_view">
         <field name="model">product.product</field>
         <field name="inherit_id" ref="product.product_product_tree_view" />
@@ -54,6 +44,21 @@
                         or (product_variant_count == 0
                         and valid_product_template_attribute_line_ids)
                         or type in ['service', 'combo']"
+                />
+            </field>
+        </field>
+    </record>
+
+    <record id="product_template_search_view" model="ir.ui.view">
+        <field name="name">product.template.search</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view" />
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field
+                    name="cnk_code"
+                    string="CNK"
+                    filter_domain="['|', ('cnk_code', '=', self), ('product_variant_ids.cnk_code', 'ilike', self)]"
                 />
             </field>
         </field>
