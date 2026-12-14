@@ -31,3 +31,12 @@ class TestProductCnk(BaseCommon):
             self.product.cnk_code = "123456"
 
         self.product.cnk_code = ""
+
+    def test_product_cnk_name(self):
+        product = self.env["product.product"].search([("display_name", "=", "1234567")])
+        self.assertEqual(product, self.product)
+
+        template = self.env["product.template"].search(
+            [("display_name", "=", "1234567")]
+        )
+        self.assertEqual(template.product_variant_ids, self.product)

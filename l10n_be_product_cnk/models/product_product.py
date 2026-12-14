@@ -1,8 +1,8 @@
 # Copyright 2026 ACSONE SA/NV
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
-
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.osv.expression import OR
 
 
 class ProductProduct(models.Model):
@@ -25,3 +25,9 @@ class ProductProduct(models.Model):
                         "(lenght is not 7)!"
                     )
                 )
+
+    @api.model
+    def _search_display_name(self, operator, value):
+        domain = super()._search_display_name(operator=operator, value=value)
+        domain = OR([domain, [("cnk_code", operator, value)]])
+        return domain
