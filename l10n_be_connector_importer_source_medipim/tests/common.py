@@ -182,7 +182,7 @@ class ImportSourceMedipimCommon(TestImporterBase, TestConnectorImporterApiBase):
             "id": "M0000000001",
             "status": "active",
             "name": {"fr": "Produit 1", "en": "Product 1", "nl": "Produkt 1"},
-            "cnk": "12348798",
+            "cnk": "1234878",
             "ean": ["1234567891012"],
             "weightWithUnit": weight,
             "frontals": self._get_photos(),
@@ -213,7 +213,7 @@ class ImportSourceMedipimCommon(TestImporterBase, TestConnectorImporterApiBase):
             "id": "M0000000002",
             "status": "replaced",
             "name": {"fr": "Produit 2", "en": "Product 2", "nl": "Produkt 2"},
-            "cnk": "12348799",
+            "cnk": "1234879",
             "ean": ["1234567891013"],
             "weightWithUnit": weight,
         }
@@ -227,22 +227,25 @@ class ImportSourceMedipimCommon(TestImporterBase, TestConnectorImporterApiBase):
             "medipim_id": "M0000000001",
             "name": "Product 1",
             "active": True,
-            "state": "sellable",
-            "cnk_code": "12348798",
+            "state": "draft",
+            "catalog_state": "normal",
+            "cnk_code": "1234878",
             "product_tag_ids": tags.ids,
         }
 
     def _get_product_2_values(self) -> dict:
         # The product Odoo record values
+        tags = self.env["product.tag"].search([("is_medipim", "=", True)])
         return {
             "barcode": "1234567891013",
             "weight": 0.15,
             "medipim_id": "M0000000002",
             "name": "Product 2",
             "active": True,
-            "state": "obsolete",
-            "cnk_code": "12348799",
-            "product_tag_ids": [],
+            "state": "draft",
+            "catalog_state": "end_of_life",
+            "cnk_code": "1234879",
+            "product_tag_ids": tags.ids,
         }
 
     def _get_category_1_values(self) -> dict:

@@ -19,16 +19,3 @@ class MedipimProductProductRecordHandler(Component):
         return super(MedipimProductProductRecordHandler, new_self).odoo_exists(
             values, orig_values
         )
-
-    def odoo_post_create(self, odoo_record, values, orig_values):
-        self._update_template_state(odoo_record, values, orig_values)
-
-    def _update_template_state(self, odoo_record, values, orig_values):
-        """
-        State is on product template side
-        """
-        if odoo_record.product_tmpl_id.product_variant_ids:
-            # We assume we have one variant / one template
-            state = values.get("state")
-            if state and state != odoo_record.product_tmpl_id.state:
-                odoo_record.product_tmpl_id.state = state

@@ -8,6 +8,12 @@ class MedipimRecordImporter(Component):
     _inherit = "importer.record"
     _record_handler_usage = "medipim.record"
 
+    def _load_mapper_options(self):
+        res = super()._load_mapper_options()
+        if "for_create" not in res:
+            res["for_create"] = True
+        return res
+
     def required_keys(self, create=False):
         res = super().required_keys()
         new_res = {}

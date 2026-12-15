@@ -14,6 +14,7 @@
         "connector_importer_api",
         "l10n_be_product_cnk",
         "product_state",
+        "product_catalog_state",
         "product_usability",
     ],
     "data": [

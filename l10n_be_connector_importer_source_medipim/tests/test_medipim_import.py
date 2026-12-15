@@ -78,4 +78,4 @@ class TestSourceApiPost(ImportSourceMedipimCommon):
         self.assertEqual(0, len(self.new_products))
 
         self.assertEqual([0.2, 0.16], self.products.mapped("weight"))
-        self.assertEqual(["12348798", "12348799"], self.products.mapped("cnk_code"))
+        self.assertEqual(["1234878", "1234879"], self.products.mapped("cnk_code"))

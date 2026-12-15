@@ -12,6 +12,7 @@
   options:
     mapper:
         name: product.product.medipim.mapper
+        for_create: true
     importer:
       translation_use_regional_lang: False
       odoo_unique_key: medipim_id

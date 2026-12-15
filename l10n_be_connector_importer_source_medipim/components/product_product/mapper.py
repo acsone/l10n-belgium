@@ -7,7 +7,7 @@ import requests
 from odoo.fields import Command
 
 from odoo.addons.component.core import Component
-from odoo.addons.connector.components.mapper import mapping
+from odoo.addons.connector.components.mapper import mapping, only_create
 
 
 def first_ean(record):
@@ -98,14 +98,6 @@ class ProductProductMapper(Component):
             result["weight"] = value
         return result
 
-    @mapping
-    def status(self, record):
-        status = record.get("status")
-        result = {}
-        if status == "inactive":
-            result["active"] = False
-        return result
-
     def _get_image_content(self, url):
         return requests.get(url, timeout=5).content
 
@@ -131,14 +123,20 @@ class ProductProductMapper(Component):
         return result
 
     @mapping
-    def state(self, record):
+    def catalog_state(self, record):
         state = record.get("status")
-        result_state = "sellable"
+        result_state = "normal"
         if state == "replaced":
-            result_state = "obsolete"
+            result_state = "end_of_life"
         elif state == "inactive":
-            result_state = "end"
-        return {"state": result_state}
+            result_state = "obsolete"
+        return {"catalog_state": result_state}
+
+    @only_create
+    @mapping
+    def state(self, record):
+        state = self.env["product.state"].search([("code", "=", "draft")], limit=1)
+        return {"state": "draft", "product_state_id": state.id}
 
     @mapping
     def product_tags(self, record):
